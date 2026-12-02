@@ -36,6 +36,9 @@ return new class extends Migration
             $table->string('insurance_company', 100)->nullable();
             $table->string('id_number', 13)->unique();
             $table->enum('id_type', PatientIdType::cases())->default(PatientIdType::NATIONAL_ID);
+            $table->string('emergency_phone', 13);
+            $table->string('emergency_contact', 100);
+            $table->string('emergency_relationship', 50);
             $table->json('allergies')->nullable();
             $table->text('patient_notes')->nullable();
             $table->json('disease_history')->nullable();

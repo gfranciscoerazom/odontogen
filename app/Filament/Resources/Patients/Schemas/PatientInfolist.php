@@ -25,6 +25,9 @@ class PatientInfolist
                                 TextEntry::make('phone'),
                                 TextEntry::make('email')
                                     ->label('Email address'),
+                                TextEntry::make('emergency_phone'),
+                                TextEntry::make('emergency_contact'),
+                                TextEntry::make('emergency_relationship'),
                                 TextEntry::make('address'),
                                 TextEntry::make('city'),
                                 TextEntry::make('sex')->badge(),

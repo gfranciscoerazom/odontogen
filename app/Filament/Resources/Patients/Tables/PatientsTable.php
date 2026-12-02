@@ -24,6 +24,12 @@ class PatientsTable
                 TextColumn::make('email')
                     ->label('Email address')
                     ->searchable(),
+                TextColumn::make('emergency_phone')
+                    ->searchable(),
+                TextColumn::make('emergency_contact')
+                    ->searchable(),
+                TextColumn::make('emergency_relationship')
+                    ->searchable(),
                 TextColumn::make('address')
                     ->searchable(),
                 TextColumn::make('city')

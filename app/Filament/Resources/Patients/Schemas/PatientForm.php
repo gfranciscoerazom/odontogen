@@ -21,6 +21,7 @@ use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\ToggleButtons;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Wizard;
 use Filament\Schemas\Components\Wizard\Step;
 use Filament\Schemas\Schema;
@@ -37,44 +38,68 @@ class PatientForm
                         ->description('Basic patient details, contact information and general data.')
                         ->columns(2)
                         ->schema([
-                            TextInput::make('first_name')
-                                ->required(),
-                            TextInput::make('last_name')
-                                ->required(),
-                            TextInput::make('phone')
-                                ->tel()
-                                ->required(),
-                            TextInput::make('email')
-                                ->label('Email address')
-                                ->email()
-                                ->required(),
-                            TextInput::make('address')
-                                ->required(),
-                            TextInput::make('city')
-                                ->required(),
-                            ToggleButtons::make('sex')
-                                ->required()
-                                ->options(PatientSex::class),
-                            ToggleButtons::make('civil_status')
-                                ->required()
-                                ->options(PatientCivilStatus::class),
-                            DatePicker::make('birth_date')
-                                ->required()
-                                ->native(false)
-                                ->suffixIcon(Heroicon::Calendar),
-                            TextInput::make('profession')
-                                ->required(),
-                            TextInput::make('insurance_company'),
-                            TextInput::make('id_number')
-                                ->required(),
-                            ToggleButtons::make('id_type')
-                                ->required()
-                                ->options(PatientIdType::class)
-                                ->default(PatientIdType::NATIONAL_ID),
-                            Select::make('allergies')
-                                ->required()
-                                ->multiple()
-                                ->options(PatientAllergy::class),
+                            Section::make('Basic Information')
+                                ->columns(2)
+                                ->schema([
+                                    TextInput::make('first_name')
+                                        ->required(),
+                                    TextInput::make('last_name')
+                                        ->required(),
+                                    TextInput::make('phone')
+                                        ->tel()
+                                        ->required(),
+                                    TextInput::make('email')
+                                        ->label('Email address')
+                                        ->email()
+                                        ->required(),
+                                    ToggleButtons::make('sex')
+                                        ->required()
+                                        ->options(PatientSex::class),
+                                    ToggleButtons::make('civil_status')
+                                        ->required()
+                                        ->options(PatientCivilStatus::class),
+                                    DatePicker::make('birth_date')
+                                        ->required()
+                                        ->maxDate(now())
+                                        ->native(false)
+                                        ->suffixIcon(Heroicon::Calendar),
+                                    TextInput::make('profession')
+                                        ->required(),
+                                ])
+                                ->columnSpanFull(),
+                            Section::make('Identification and Insurance')
+                                ->columns(2)
+                                ->schema([
+                                    ToggleButtons::make('id_type')
+                                        ->required()
+                                        ->options(PatientIdType::class)
+                                        ->default(PatientIdType::NATIONAL_ID),
+                                    TextInput::make('id_number')
+                                        ->required(),
+                                    TextInput::make('insurance_company'),
+                                ])
+                                ->columnSpanFull(),
+                            Section::make('Emergency Contact')
+                                ->columns(2)
+                                ->schema([
+                                    TextInput::make('emergency_contact')
+                                        ->required(),
+                                    TextInput::make('emergency_phone')
+                                        ->tel()
+                                        ->required(),
+                                    TextInput::make('emergency_relationship')
+                                        ->required(),
+                                ])
+                                ->columnSpanFull(),
+                            Section::make('Location')
+                                ->columns(2)
+                                ->schema([
+                                    TextInput::make('address')
+                                        ->required(),
+                                    TextInput::make('city')
+                                        ->required(),
+                                ])
+                                ->columnSpanFull(),
                             RichEditor::make('patient_notes')
                                 ->columnSpanFull(),
                         ]),
@@ -82,6 +107,10 @@ class PatientForm
                         ->description('Relevant medical background, current medications and diagnoses.')
                         ->columns(2)
                         ->schema([
+                            Select::make('allergies')
+                                ->required()
+                                ->multiple()
+                                ->options(PatientAllergy::class),
                             Select::make('disease_history')
                                 ->required()
                                 ->multiple()
